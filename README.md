@@ -67,7 +67,7 @@ Milestone 2 extends the prototype by integrating the alien fleet and additional 
 
 ### Milestone 2 Demonstration
 
-**YouTube Unlisted Video:** [---]
+**YouTube Unlisted Video:** [https://youtu.be/y4FM_d3qFH4]
 
 ## 4. Technologies and Dependencies
 
