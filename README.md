@@ -32,7 +32,7 @@ Milestone 1 established the initial gameplay prototype, focusing on player contr
 
 ### Milestone 1 Demonstration
 
-**YouTube Unlisted Video:** https://youtu.be/Q1RiC6YJII4
+**YouTube Unlisted Video:** [Insert the correct Milestone 1 video URL]
 
 ## 3. Milestone 2 — Alien Fleet and Collision Mechanics
 
@@ -64,9 +64,6 @@ Milestone 2 extends the prototype by integrating the alien fleet and additional 
 | `ship.py` | Manages player spaceship behavior and movement. |
 | `arsenal.py` | Manages player projectile creation and updates. |
 | `bullet.py` | Defines player projectile behavior. |
-| `button.py` | Creates and displays the Play and Play Again buttons. |
-| `hud.py` | Displays the player's score, remaining lives, and level. |
-| `settings.py` | Stores gameplay, screen, asset, and difficulty settings. |
 
 ### Milestone 2 Demonstration
 
@@ -74,11 +71,10 @@ Milestone 2 extends the prototype by integrating the alien fleet and additional 
 
 ## 4. Final Submission — Complete Game and Interface
 
-The final submission integrates the gameplay mechanics from the previous milestones with a complete game-state and interface system.
+The final submission integrates the gameplay mechanics from the previous milestones with a game-state and interface system.
 
-### Implemented Features
+### Game States and Interface
 
-**Game States and Interface**
 - Initial inactive game state with a centered Play button.
 - Mouse interaction to start the game.
 - Active gameplay state.
@@ -86,15 +82,17 @@ The final submission integrates the gameplay mechanics from the previous milesto
 - Play Again button to restart the game.
 - Reset functionality for a new game.
 
-**Scoring and Level Progression**
-- Player receives points for destroying aliens.
-- Score is displayed through the heads-up display (HUD).
-- Level indicator displays the current level.
+### Scoring and Level Progression
+
+- Players receive points for destroying aliens.
+- The score is displayed through the heads-up display (HUD).
+- A level indicator displays the current level.
 - A new alien fleet is created after the current fleet is destroyed.
 - Alien movement and projectile speeds increase as the player progresses through levels.
 - Enemy firing intervals become shorter as difficulty increases.
 
-**Player and Enemy Mechanics**
+### Player and Enemy Mechanics
+
 - Player movement and projectile firing.
 - Targeted enemy return fire using an individual extracted projectile image.
 - Collision detection between player projectiles and aliens.
@@ -102,14 +100,15 @@ The final submission integrates the gameplay mechanics from the previous milesto
 - Player lives decrease after collisions.
 - Ship repositioning and projectile clearing after a hit.
 
-**Heads-Up Display**
+### Heads-Up Display
+
 - Current score.
 - Remaining player lives represented by ship icons.
 - Current game level.
 
 ### Final Project Demonstration
 
-**YouTube Unlisted Video:** [Insert Final Project Demo URL]
+**YouTube Unlisted Video:** [Insert Final Project Demo URL after recording]
 
 ## 5. Technologies and Dependencies
 
@@ -286,7 +285,15 @@ https://github.com/arashid7868/Alien-Invasion-Project
 
 https://github.com/arashid7868/Alien-Invasion-Project/tree/track_1_mechanics
 
-## 12. Author and Source
+## 12. Development Roadmap
+
+| Stage | Development Focus |
+|---|---|
+| Milestone 1 | Player movement, projectile firing, and targeted enemy return fire. |
+| Milestone 2 | Alien fleet integration, fleet movement, and collision mechanics. |
+| Final Submission | Game interface, scoring, level progression, and game-state functionality. |
+
+## 13. Author and Source
 
 **Author:** Abdullah Rashid
 
