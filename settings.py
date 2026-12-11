@@ -4,7 +4,7 @@ Program Name: Alien Invasion - Track 1: Custom Game Mechanics
 Author: Abdullah Rashid
 Purpose: Configure player, enemy, projectile, asset, and gameplay settings.
 Starter Code: https://github.com/RedBeard41/alien_Invasion_starter
-Date Updated: November 12, 2026
+Date Updated: December 10, 2026
 """
 
 from pathlib import Path
@@ -35,15 +35,21 @@ class Settings:
         self.bullet_file = (
             Path.cwd() / "Assets" / "images" / "laserBlast.png"
         )
+
+        # Individual enemy projectile image
         self.enemy_bullet_file = (
-            Path.cwd() / "Assets" / "images" / "beams.png"
+            Path.cwd() / "Assets" / "images" / "enemy_beam_red.png"
         )
+
+        # Sound assets
         self.laser_sound = (
             Path.cwd() / "Assets" / "sound" / "laser.mp3"
         )
         self.impact_sound = (
             Path.cwd() / "Assets" / "sound" / "impactSound.mp3"
         )
+
+        # Font asset
         self.font_file = (
             Path.cwd()
             / "Assets"
@@ -71,8 +77,8 @@ class Settings:
 
         # Enemy projectile settings
         self.enemy_bullet_speed = 4
-        self.enemy_bullet_w = 20
-        self.enemy_bullet_h = 40
+        self.enemy_bullet_w = 24
+        self.enemy_bullet_h = 38
         self.enemy_bullet_amount = 8
         self.base_enemy_fire_interval = 1500
         self.minimum_enemy_fire_interval = 350

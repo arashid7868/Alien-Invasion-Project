@@ -2,9 +2,9 @@
 """
 Program Name: Alien Invasion - Targeted Enemy Projectile
 Author: Abdullah Rashid
-Purpose: Define enemy projectiles that aim toward the player's ship.
+Purpose: Define individual enemy projectiles aimed toward the player's ship.
 Starter Code: https://github.com/RedBeard41/alien_Invasion_starter
-Date Updated: November 12, 2026
+Date Updated: December 10, 2026
 """
 
 import math
@@ -18,7 +18,7 @@ if TYPE_CHECKING:
 
 
 class EnemyBullet(Sprite):
-    """Represent an enemy projectile aimed at the player's ship."""
+    """Represent an individual enemy projectile aimed at the player."""
 
     def __init__(
         self,
@@ -26,12 +26,13 @@ class EnemyBullet(Sprite):
         start_x: float,
         start_y: float,
     ) -> None:
-        """Initialize a projectile at an enemy firing position."""
+        """Initialize one enemy projectile at its firing position."""
         super().__init__()
 
         self.screen = game.screen
         self.settings = game.settings
 
+        # Load the individual red projectile image.
         original_image = pygame.image.load(
             self.settings.enemy_bullet_file
         ).convert_alpha()
@@ -44,11 +45,13 @@ class EnemyBullet(Sprite):
             ),
         )
 
+        # Calculate the direction toward the player's current position.
         target_x = float(game.ship.rect.centerx)
         target_y = float(game.ship.rect.centery)
 
         difference_x = target_x - start_x
         difference_y = target_y - start_y
+
         distance = math.hypot(difference_x, difference_y)
 
         if distance == 0:
@@ -64,6 +67,7 @@ class EnemyBullet(Sprite):
                 * self.settings.enemy_bullet_speed
             )
 
+        # Rotate the beam to match its direction of travel.
         angle = -math.degrees(
             math.atan2(self.velocity_x, self.velocity_y)
         )
@@ -74,13 +78,16 @@ class EnemyBullet(Sprite):
         )
 
         self.rect = self.image.get_rect()
-        self.rect.midtop = (round(start_x), round(start_y))
+        self.rect.midtop = (
+            round(start_x),
+            round(start_y),
+        )
 
         self.x = float(self.rect.x)
         self.y = float(self.rect.y)
 
     def update(self) -> None:
-        """Move the projectile toward the player's position."""
+        """Move the projectile along its calculated trajectory."""
         self.x += self.velocity_x
         self.y += self.velocity_y
 
@@ -88,7 +95,7 @@ class EnemyBullet(Sprite):
         self.rect.y = round(self.y)
 
     def is_off_screen(self) -> bool:
-        """Return True when the projectile leaves the screen."""
+        """Check whether the projectile has left the game screen."""
         screen_rect = self.screen.get_rect()
 
         return (
@@ -99,5 +106,5 @@ class EnemyBullet(Sprite):
         )
 
     def draw_bullet(self) -> None:
-        """Draw the enemy projectile."""
+        """Draw the individual enemy projectile."""
         self.screen.blit(self.image, self.rect)

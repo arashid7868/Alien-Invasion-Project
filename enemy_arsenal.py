@@ -4,7 +4,7 @@ Program Name: Alien Invasion - Track 1: Custom Game Mechanics
 Author: Abdullah Rashid
 Purpose: Manage targeted return-fire from the advancing alien fleet.
 Starter Code: https://github.com/RedBeard41/alien_Invasion_starter
-Date Updated: November 18, 2026
+Date Updated: December 10, 2026
 """
 
 import random
@@ -63,12 +63,18 @@ class EnemyArsenal:
         if not active_aliens:
             return
 
+        # Select one active alien as the shooter.
         shooter = random.choice(active_aliens)
 
+        # Set the firing position at the bottom-center of that alien.
+        start_x = float(shooter.rect.centerx)
+        start_y = float(shooter.rect.bottom)
+
+        # Create one individual targeted projectile.
         projectile = EnemyBullet(
             self.game,
-            float(shooter.rect.centerx),
-            float(shooter.rect.bottom),
+            start_x,
+            start_y,
         )
 
         self.projectiles.add(projectile)
