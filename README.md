@@ -10,9 +10,9 @@
 
 ## 1. Project Overview
 
-Alien Invasion is a Python-based 2D space shooter developed using Pygame. The project extends the instructor-provided starter code with custom gameplay mechanics, including player movement, projectile firing, enemy attacks, alien fleet movement, collision detection, and game-state management.
+Alien Invasion is a Python-based 2D space shooter developed using Pygame. The project extends the instructor-provided starter code with custom gameplay mechanics, including player movement, projectile firing, enemy attacks, alien fleet movement, collision detection, scoring, level progression, and game-state management.
 
-The development is organized into milestones. Each milestone introduces and demonstrates additional gameplay functionality while maintaining a modular project structure.
+The project follows a milestone-based development approach. Each milestone introduces additional gameplay functionality while maintaining a modular, object-oriented project structure.
 
 ## 2. Milestone 1 — Core Gameplay Mechanics
 
@@ -21,9 +21,9 @@ Milestone 1 established the initial gameplay prototype, focusing on player contr
 ### Implemented Features
 
 - Player spaceship movement using the left and right arrow keys.
-- Player laser firing using the Space key.
+- Player laser firing using the Spacebar.
 - Configurable player projectile speed and projectile limits.
-- Enemy projectiles aimed toward the player's current position.
+- Enemy projectiles aimed toward the player's position when fired.
 - Configurable enemy firing intervals and projectile limits.
 - Collision detection between enemy projectiles and the player.
 - Player life reduction and collision response.
@@ -32,7 +32,7 @@ Milestone 1 established the initial gameplay prototype, focusing on player contr
 
 ### Milestone 1 Demonstration
 
-**YouTube Unlisted Video:** [Insert the actual Milestone 1 video URL]
+**YouTube Unlisted Video:** [Insert Milestone 1 video URL]
 
 ## 3. Milestone 2 — Alien Fleet and Collision Mechanics
 
@@ -41,13 +41,14 @@ Milestone 2 extends the prototype by integrating the alien fleet and additional 
 ### Implemented Features
 
 - Creation and management of multiple alien sprites.
-- Alien fleet formation and coordinated movement.
-- Horizontal alien movement across the game screen.
+- Five-alien V-shaped formation.
+- Coordinated horizontal alien fleet movement.
 - Fleet direction reversal when aliens reach screen boundaries.
+- Downward fleet movement after reaching a horizontal boundary.
 - Player projectile interaction with aliens.
-- Alien-related collision and gameplay behavior.
-- Integration of the alien fleet with the main game controller.
-- Game statistics and player-life management.
+- Collision detection involving aliens and the player.
+- Alien invasion detection when the fleet reaches the bottom of the screen.
+- Player-life management.
 - Continued support for player and enemy projectile mechanics.
 
 ### Main Components
@@ -56,20 +57,61 @@ Milestone 2 extends the prototype by integrating the alien fleet and additional 
 |---|---|
 | `alien.py` | Defines individual alien behavior and properties. |
 | `alien_fleet.py` | Creates and manages the alien fleet and its movement. |
-| `game_stats.py` | Manages game statistics and player lives. |
+| `game_stats.py` | Manages game statistics, player lives, score, and level. |
 | `enemy_arsenal.py` | Controls enemy projectile creation and management. |
 | `enemy_bullet.py` | Defines enemy projectile movement and behavior. |
 | `alien_invasion.py` | Coordinates the main game loop, events, and gameplay systems. |
 | `ship.py` | Manages player spaceship behavior and movement. |
 | `arsenal.py` | Manages player projectile creation and updates. |
 | `bullet.py` | Defines player projectile behavior. |
+| `button.py` | Creates and displays the Play and Play Again buttons. |
+| `hud.py` | Displays the player's score, remaining lives, and level. |
 | `settings.py` | Stores gameplay, screen, asset, and difficulty settings. |
 
 ### Milestone 2 Demonstration
 
-**YouTube Unlisted Video:** [Insert the actual Milestone 2 video URL]
+**YouTube Unlisted Video:** [Insert Milestone 2 video URL]
 
-## 4. Technologies and Dependencies
+## 4. Final Submission — Complete Game and Interface
+
+The final submission integrates the gameplay mechanics from the previous milestones with a complete game-state and interface system.
+
+### Implemented Features
+
+**Game States and Interface**
+- Initial inactive game state with a centered Play button.
+- Mouse interaction to start the game.
+- Active gameplay state.
+- Game Over message when all player lives are lost.
+- Play Again button to restart the game.
+- Reset functionality for a new game.
+
+**Scoring and Level Progression**
+- Player receives points for destroying aliens.
+- Score is displayed through the heads-up display (HUD).
+- Level indicator displays the current level.
+- A new alien fleet is created after the current fleet is destroyed.
+- Alien movement and projectile speeds increase as the player progresses through levels.
+- Enemy firing intervals become shorter as difficulty increases.
+
+**Player and Enemy Mechanics**
+- Player movement and projectile firing.
+- Targeted enemy return fire using an individual extracted projectile image.
+- Collision detection between player projectiles and aliens.
+- Collision detection between enemy projectiles and the player.
+- Player lives decrease after collisions.
+- Ship repositioning and projectile clearing after a hit.
+
+**Heads-Up Display**
+- Current score.
+- Remaining player lives represented by ship icons.
+- Current game level.
+
+### Final Project Demonstration
+
+**YouTube Unlisted Video:** [Insert Final Project Demo URL]
+
+## 5. Technologies and Dependencies
 
 The project uses:
 
@@ -79,9 +121,9 @@ The project uses:
 - Git
 - GitHub
 
-The required Python dependency is listed in `requirements.txt`.
+The required Python dependencies are listed in `requirements.txt`.
 
-## 5. Project Structure
+## 6. Project Structure
 
 ```text
 Alien-Invasion-Project/
@@ -90,6 +132,7 @@ Alien-Invasion-Project/
 │   ├── Fonts/
 │   ├── file/
 │   ├── images/
+│   │   └── enemy_beam_red.png
 │   └── sound/
 │
 ├── alien.py
@@ -110,7 +153,7 @@ Alien-Invasion-Project/
 └── requirements.txt
 ```
 
-## 6. Installation and Setup
+## 7. Installation and Setup
 
 ### Prerequisites
 
@@ -180,7 +223,7 @@ Verify the Pygame installation:
 python -c "import pygame; print(pygame.version.ver)"
 ```
 
-## 7. Running the Game
+## 8. Running the Game
 
 Make sure the virtual environment is activated and the terminal is located in the project root directory.
 
@@ -190,18 +233,19 @@ Run:
 python alien_invasion.py
 ```
 
-The Pygame window should open and display the game.
+The Pygame window opens with the initial Play screen. Click Play to begin the game.
 
-## 8. Game Controls
+## 9. Game Controls
 
-| Key | Action |
+| Key / Input | Action |
 |---|---|
-| Left Arrow | Move the player's spaceship left |
-| Right Arrow | Move the player's spaceship right |
-| Spacebar | Fire player projectiles |
-| Q | Quit the game |
+| Left Arrow | Move the player's spaceship left. |
+| Right Arrow | Move the player's spaceship right. |
+| Spacebar | Fire player projectiles. |
+| Left Mouse Click | Select Play or Play Again. |
+| Q | Quit the game. |
 
-## 9. Configuration
+## 10. Configuration
 
 Gameplay settings are maintained in `settings.py`.
 
@@ -215,22 +259,24 @@ These include:
 - Enemy firing intervals.
 - Alien dimensions and movement speed.
 - Fleet spacing and formation settings.
-- Player lives and difficulty settings.
+- Player lives and scoring values.
+- HUD and button appearance.
+- Difficulty and level progression settings.
 - Asset file paths.
 
-This configuration-based approach makes it easier to adjust gameplay without changing the core logic of every class.
+The configuration-based approach makes it possible to adjust gameplay without changing the core logic of every class.
 
-## 10. Version Control and Development
+## 11. Version Control and Development
 
 The project uses Git for source-code management and GitHub for remote repository hosting.
 
-Development and milestone submissions are maintained on:
+Development and milestone submissions are maintained on the following branch:
 
 ```text
 track_1_mechanics
 ```
 
-Meaningful commits are used to document implementation, corrections, integration, and milestone progress.
+Meaningful commits document implementation, corrections, integration, and milestone progress.
 
 **Submission Repository:**
 
@@ -239,14 +285,6 @@ https://github.com/arashid7868/Alien-Invasion-Project
 **Development Branch:**
 
 https://github.com/arashid7868/Alien-Invasion-Project/tree/track_1_mechanics
-
-## 11. Development Roadmap
-
-| Stage | Development Focus |
-|---|---|
-| Milestone 1 | Player movement, projectile firing, and targeted enemy return fire. |
-| Milestone 2 | Alien fleet integration, fleet movement, and collision mechanics. |
-| Final Submission | Complete the remaining required gameplay, interface, scoring, and game-state functionality. |
 
 ## 12. Author and Source
 
@@ -262,4 +300,4 @@ https://github.com/arashid7868/Alien-Invasion-Project
 
 ---
 
-*This project is developed as part of the Python Pygame Alien Invasion course assignment.*
+*This project was developed as part of the Python Pygame Alien Invasion course assignment.*
