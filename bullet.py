@@ -1,5 +1,10 @@
-
-"""Define a single projectile."""
+"""
+Program Name: Alien Invasion - Track 1: Custom Game Mechanics
+Author: Abdullah Rashid
+Purpose: Define and manage individual player-fired projectiles.
+Starter Code: https://github.com/RedBeard41/alien_Invasion_starter
+Date Updated: December 11, 2026
+"""
 
 from typing import TYPE_CHECKING
 
@@ -11,10 +16,10 @@ if TYPE_CHECKING:
 
 
 class Bullet(Sprite):
-    """Manage a single projectile."""
+    """Represent an individual projectile fired by the player's ship."""
 
     def __init__(self, game: "AlienInvasion") -> None:
-        """Initialize the projectile at the ship's position."""
+        """Initialize a projectile at the current position of the ship."""
         super().__init__()
 
         self.screen = game.screen
@@ -38,10 +43,10 @@ class Bullet(Sprite):
         self.y = float(self.rect.y)
 
     def update(self) -> None:
-        """Move the projectile upward."""
+        """Move the projectile upward according to its configured speed."""
         self.y -= self.settings.bullet_speed
         self.rect.y = round(self.y)
 
     def draw_bullet(self) -> None:
-        """Draw the projectile."""
+        """Draw the projectile at its current screen position."""
         self.screen.blit(self.image, self.rect)

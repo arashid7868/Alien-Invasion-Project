@@ -3,8 +3,8 @@
 Program Name: Alien Invasion - Track 1: Custom Game Mechanics
 Author: Abdullah Rashid
 Purpose: Define an advancing alien that moves with its fleet.
-Starter Code: https://github.com/RedBeard41/alien_Invasion_Project
-Date Updated: November 18, 2026
+Starter Code: https://github.com/RedBeard41/alien_Invasion_starter
+Date Updated: December 11, 2026
 """
 
 from typing import TYPE_CHECKING
@@ -65,14 +65,14 @@ class Alien(Sprite):
         self.rect.y = round(self.y)
 
     def check_edges(self) -> bool:
-        """Return True when the alien reaches a horizontal screen edge."""
+        """Check whether the alien has reached a horizontal screen edge."""
         return (
             self.rect.right >= self.screen_rect.right
             or self.rect.left <= self.screen_rect.left
         )
 
     def drop_down(self, distance: int) -> None:
-        """Move the alien downward when the fleet changes direction."""
+        """Move the alien downward when its fleet changes direction."""
         self.y += distance
         self.rect.y = round(self.y)
 

@@ -1,5 +1,11 @@
 ﻿
-"""Manage the player's ship."""
+"""
+Program Name: Alien Invasion - Track 1: Custom Game Mechanics
+Author: Abdullah Rashid
+Purpose: Manage player ship movement, positioning, rendering, and firing.
+Starter Code: https://github.com/RedBeard41/alien_Invasion_starter
+Date Updated: December 11, 2026
+"""
 
 from typing import TYPE_CHECKING
 
@@ -12,10 +18,10 @@ if TYPE_CHECKING:
 
 
 class Ship:
-    """Manage the player's ship."""
+    """Represent and manage the player's spaceship."""
 
     def __init__(self, game: "AlienInvasion", arsenal: Arsenal) -> None:
-        """Initialize the ship."""
+        """Initialize the ship, load its image, and set its starting position."""
         self.game = game
         self.settings = game.settings
         self.screen = game.screen
@@ -40,11 +46,11 @@ class Ship:
         self.arsenal = arsenal
 
     def update(self) -> None:
-        """Update ship movement."""
+        """Update the ship's position based on the current movement input."""
         self._update_ship_movement()
 
     def _update_ship_movement(self) -> None:
-        """Move the ship while keeping it inside the screen."""
+        """Move the ship horizontally without allowing it off the screen."""
         if self.moving_right and self.rect.right < self.boundaries.right:
             self.x += self.settings.ship_speed
 
@@ -62,7 +68,7 @@ class Ship:
             self.x = float(self.rect.x)
 
     def center_ship(self) -> None:
-        """Return the ship to the bottom-center position."""
+        """Position the ship at the bottom-center and stop horizontal movement."""
         self.rect.midbottom = self.boundaries.midbottom
         self.x = float(self.rect.x)
 
@@ -70,9 +76,9 @@ class Ship:
         self.moving_left = False
 
     def draw(self) -> None:
-        """Draw the player's ship."""
+        """Render the player's ship on the game screen."""
         self.screen.blit(self.image, self.rect)
 
     def fire(self) -> bool:
-        """Request a projectile from the arsenal."""
+        """Fire a projectile if the arsenal has available capacity."""
         return self.arsenal.fire_bullet()
