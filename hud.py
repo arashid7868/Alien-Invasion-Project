@@ -1,29 +1,35 @@
 
-"""Manage the heads-up display for Alien Invasion."""
+"""
+Program Name: Alien Invasion - Track 1: Custom Game Mechanics
+Author: Abdullah Rashid
+Purpose: Display the player's score, remaining lives, and current level.
+Starter Code: https://github.com/RedBeard41/alien_Invasion_starter
+Date Updated: December 11, 2026
+"""
 
 import pygame
 
 
 class HUD:
-    """Display lives, scores, and level information."""
+    """Manage and display the game's heads-up display."""
 
     def __init__(self, game) -> None:
-        """Initialize the HUD and its visual resources."""
+        """Initialize the HUD, font, screen, and player-life image."""
         self.game = game
         self.settings = game.settings
         self.screen = game.screen
         self.screen_rect = self.screen.get_rect()
-        self.game_stats = game.game_stats
+        self.stats = game.stats
 
         self.padding = self.settings.hud_padding
 
         self.font = pygame.font.Font(
-            self.settings.font_file,
+            str(self.settings.font_file),
             self.settings.hud_font_size,
         )
 
         self.life_image = pygame.image.load(
-            self.settings.ship_file
+            str(self.settings.ship_file)
         ).convert_alpha()
 
         self.life_image = pygame.transform.scale(
@@ -36,107 +42,63 @@ class HUD:
 
         self.life_rect = self.life_image.get_rect()
 
-        self.update_scores()
-        self.update_level()
+    def _draw_score(self) -> None:
+        """Render and display the current player score."""
+        score_text = f"SCORE: {self.stats.score}"
 
-    def update_scores(self) -> None:
-        """Prepare the current score and high-score displays."""
-
-        # Current score: upper-right area.
-        score_text = f"Score: {self.game_stats.score:,}"
-        self.score_image = self.font.render(
+        score_image = self.font.render(
             score_text,
             True,
             self.settings.text_color,
-            None,
-        )
-        self.score_rect = self.score_image.get_rect()
-        self.score_rect.top = self.padding
-        self.score_rect.right = self.screen_rect.right - self.padding
-
-        # High score: centered at the top.
-        hi_score_text = f"Hi-Score: {self.game_stats.hi_score:,}"
-        self.hi_score_image = self.font.render(
-            hi_score_text,
-            True,
-            self.settings.text_color,
-            None,
-        )
-        self.hi_score_rect = self.hi_score_image.get_rect()
-        self.hi_score_rect.midtop = (
-            self.screen_rect.centerx,
-            self.padding,
         )
 
-        # Maximum score: above the current score.
-        max_score_text = (
-            f"Max-Score: {self.game_stats.max_score:,}"
-        )
-        self.max_score_image = self.font.render(
-            max_score_text,
-            True,
-            self.settings.text_color,
-            None,
-        )
-        self.max_score_rect = self.max_score_image.get_rect()
-        self.max_score_rect.right = self.screen_rect.right - self.padding
-        self.max_score_rect.top = (
-            self.score_rect.bottom + 5
+        score_rect = score_image.get_rect()
+
+        score_rect.top = self.padding
+        score_rect.right = self.screen_rect.right - self.padding
+
+        self.screen.blit(
+            score_image,
+            score_rect,
         )
 
-    def update_level(self) -> None:
-        """Prepare the current level display."""
-        level_text = f"Level: {self.game_stats.level}"
+    def _draw_level(self) -> None:
+        """Render and display the current game level."""
+        level_text = f"LEVEL: {self.stats.level}"
 
-        self.level_image = self.font.render(
+        level_image = self.font.render(
             level_text,
             True,
             self.settings.text_color,
-            None,
         )
 
-        self.level_rect = self.level_image.get_rect()
-        self.level_rect.left = self.padding
-        self.level_rect.bottom = (
-            self.screen_rect.bottom - self.padding
+        level_rect = level_image.get_rect()
+
+        level_rect.top = self.padding + 40
+        level_rect.right = self.screen_rect.right - self.padding
+
+        self.screen.blit(
+            level_image,
+            level_rect,
         )
 
     def _draw_lives(self) -> None:
-        """Draw the remaining ship icons."""
-        current_x = self.padding
-        current_y = self.padding
+        """Display one ship icon for each remaining player life."""
+        for life_number in range(self.stats.ships_left):
+            life_x = (
+                self.padding
+                + life_number * (self.life_rect.width + 8)
+            )
 
-        for _ in range(self.game_stats.ships_left):
-            self.life_rect = self.life_image.get_rect()
+            life_y = self.padding
 
             self.screen.blit(
                 self.life_image,
-                (current_x, current_y),
+                (life_x, life_y),
             )
 
-            current_x += self.life_rect.width + 10
-
     def draw(self) -> None:
-        """Draw all HUD elements on the game screen."""
-
-        self.screen.blit(
-            self.hi_score_image,
-            self.hi_score_rect,
-        )
-
-        self.screen.blit(
-            self.max_score_image,
-            self.max_score_rect,
-        )
-
-        self.screen.blit(
-            self.score_image,
-            self.score_rect,
-        )
-
-        self.screen.blit(
-            self.level_image,
-            self.level_rect,
-        )
-
+        """Draw the score, level, and remaining lives on the screen."""
+        self._draw_score()
+        self._draw_level()
         self._draw_lives()
