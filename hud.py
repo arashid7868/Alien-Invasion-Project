@@ -2,9 +2,9 @@
 """
 Program Name: Alien Invasion - Track 1: Custom Game Mechanics
 Author: Abdullah Rashid
-Purpose: Display the player's score, remaining lives, and current level.
+Purpose: Display the player's score, high score, remaining lives, and level.
 Starter Code: https://github.com/RedBeard41/alien_Invasion_starter
-Date Updated: December 11, 2026
+Date Updated: December 12, 2026
 """
 
 import pygame
@@ -42,44 +42,54 @@ class HUD:
 
         self.life_rect = self.life_image.get_rect()
 
-    def _draw_score(self) -> None:
-        """Render and display the current player score."""
-        score_text = f"SCORE: {self.stats.score}"
-
-        score_image = self.font.render(
-            score_text,
+    def _draw_text(
+        self,
+        message: str,
+        top: int,
+        center: bool = False,
+        right: bool = False,
+    ) -> None:
+        """Render text and position it on the game screen."""
+        text_image = self.font.render(
+            message,
             True,
             self.settings.text_color,
         )
 
-        score_rect = score_image.get_rect()
+        text_rect = text_image.get_rect()
+        text_rect.top = top
 
-        score_rect.top = self.padding
-        score_rect.right = self.screen_rect.right - self.padding
+        if center:
+            text_rect.centerx = self.screen_rect.centerx
+        elif right:
+            text_rect.right = self.screen_rect.right - self.padding
+        else:
+            text_rect.left = self.padding
 
-        self.screen.blit(
-            score_image,
-            score_rect,
+        self.screen.blit(text_image, text_rect)
+
+    def _draw_score(self) -> None:
+        """Display the current player score."""
+        self._draw_text(
+            f"SCORE: {self.stats.score}",
+            self.padding,
+            right=True,
+        )
+
+    def _draw_high_score(self) -> None:
+        """Display the highest score achieved on this computer."""
+        self._draw_text(
+            f"HIGH SCORE: {self.stats.high_score}",
+            self.padding,
+            center=True,
         )
 
     def _draw_level(self) -> None:
-        """Render and display the current game level."""
-        level_text = f"LEVEL: {self.stats.level}"
-
-        level_image = self.font.render(
-            level_text,
-            True,
-            self.settings.text_color,
-        )
-
-        level_rect = level_image.get_rect()
-
-        level_rect.top = self.padding + 40
-        level_rect.right = self.screen_rect.right - self.padding
-
-        self.screen.blit(
-            level_image,
-            level_rect,
+        """Display the current game level."""
+        self._draw_text(
+            f"LEVEL: {self.stats.level}",
+            self.padding + 40,
+            right=True,
         )
 
     def _draw_lives(self) -> None:
@@ -90,15 +100,28 @@ class HUD:
                 + life_number * (self.life_rect.width + 8)
             )
 
-            life_y = self.padding
-
             self.screen.blit(
                 self.life_image,
-                (life_x, life_y),
+                (life_x, self.padding),
             )
 
     def draw(self) -> None:
-        """Draw the score, level, and remaining lives on the screen."""
+        """Draw the current score, high score, level, and remaining lives."""
         self._draw_score()
+        self._draw_high_score()
         self._draw_level()
         self._draw_lives()
+
+    def draw_final_scores(self) -> None:
+        """Display the final score and saved high score after game over."""
+        self._draw_text(
+            f"FINAL SCORE: {self.stats.score}",
+            self.screen_rect.centery + 35,
+            center=True,
+        )
+
+        self._draw_text(
+            f"HIGH SCORE: {self.stats.high_score}",
+            self.screen_rect.centery + 75,
+            center=True,
+        )
