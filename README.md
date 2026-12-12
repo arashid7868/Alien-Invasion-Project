@@ -32,7 +32,7 @@ Milestone 1 established the initial gameplay prototype, focusing on player contr
 
 ### Milestone 1 Demonstration
 
-**YouTube Unlisted Video:** [Insert the correct Milestone 1 video URL]
+**YouTube Unlisted Video:** [https://www.youtube.com/watch?v=Q1RiC6YJII4]
 
 ## 3. Milestone 2 — Alien Fleet and Collision Mechanics
 
